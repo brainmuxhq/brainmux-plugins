@@ -1,12 +1,12 @@
 # brainmux — proje talimatları
 
-> ## 👥 Bu oturumun işi (Ali, 18 Eki 2026)
-> Bu oturum YALNIZ bu depodan sorumludur; deponun bütün işini baştan sona kendisi yürütür, kodu yerel modele yazdırmak için harness'ı
-> kendisi çalıştırır. Kardeş depoların, harness'ın ya da sunucunun işine karışmaz. Ayrıntı: `~/.claude/CLAUDE.md` ("Çalışma alanı", "Ana hedef").
-> Sorun / başka alana ait iş / Ali'nin onayını beklerken takılma → `SendMessage` `to: "hq"`.
+## 👥 Bu oturumun işi (Ali, 18 Eki 2026)
+Bu oturum YALNIZ bu depodan sorumludur; deponun bütün işini baştan sona kendisi yürütür.
+Kardeş depoların ya da sunucunun işine karışmaz. Ayrıntı: `~/.claude/CLAUDE.md` ("Çalışma alanı", "Ana hedef").
+Sorun / başka alana ait iş / Ali'nin onayını beklerken takılma → `SendMessage` `to: "hq"`.
 
-> Global çalışma tarzı `~/.claude/CLAUDE.md`'de (test-önce, direkt/öz, over-engineering yok,
-> yama/paralel-katman yok). Bu dosya **brainmux'a özel** teknik kurallar + karar kaydıdır.
+Global çalışma tarzı `~/.claude/CLAUDE.md`'de (test-önce, direkt/öz, over-engineering yok,
+yama/paralel-katman yok). Bu dosya **brainmux'a özel** teknik kurallar + karar kaydıdır.
 
 ## 🧠 EN BÜYÜK İLKE — brainmux'un işi TAM OLARAK bu
 **Olgun açık-kaynak çekirdekleri al → izole et (container + pin/mirror) → üstüne İNCE wrapper yaz (yalnız BİZİM özelleştirmelerimiz).**
@@ -79,7 +79,7 @@
 
 ## Durum & sıradaki adımlar (handoff — 2026-09-02)
 
-> Yeni oturum bunu okusun. (Bu CLAUDE.md üst dizinden otomatik yüklenir.)
+Yeni oturum bunu okusun. (Bu CLAUDE.md üst dizinden otomatik yüklenir.)
 
 **BİTTİ — main'de (`brainmuxhq/brainmux-plugins`), user-doğrulandı:**
 - Migration + control-plane tamam. Plugin marketplace'ten kurulur:
