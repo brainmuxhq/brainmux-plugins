@@ -1,6 +1,6 @@
 import { spawnSync } from "node:child_process";
 import { resolvePaths } from "../core/paths.js";
-import { loadBrains, isDirect, DEFAULT_MAX_OUTPUT_TOKENS } from "../core/manifest.js";
+import { loadBrains, isDirect, DEFAULT_MAX_OUTPUT_TOKENS, DEFAULT_PRIORITY } from "../core/manifest.js";
 import { getKey } from "../core/env.js";
 import { masterKeyVar } from "../core/generate.js";
 import { readAuthToken } from "../core/authtoken.js";
@@ -56,6 +56,8 @@ export function planLaunch(brain: string, env: NodeJS.ProcessEnv = process.env, 
       ANTHROPIC_AUTH_TOKEN: readAuthToken(b.authTokenFile, env.HOME || undefined),
       ...th.set, // thinking budget/effort + CLAUDE_CODE_MAX_OUTPUT_TOKENS
       ...ctx, // CLAUDE_CODE_MAX_CONTEXT_TOKENS (when contextWindow is set)
+      // vLLM reads the queue priority from this header (the Anthropic endpoint ignores a body field).
+      ANTHROPIC_CUSTOM_HEADERS: [env.ANTHROPIC_CUSTOM_HEADERS, `X-Vllm-Priority: ${b.priority ?? DEFAULT_PRIORITY}`].filter(Boolean).join("\n"),
       ...meta,
     };
     for (const k of MODEL_SLOTS) set[k] = b.model;

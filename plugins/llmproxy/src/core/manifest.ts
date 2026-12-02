@@ -15,6 +15,7 @@ const LiteLLMBrainSchema = z.object({
   providerKey: z.string().regex(/^[A-Z][A-Z0-9_]*$/, "providerKey must be an ENV_VAR-style name"),
   // Thinking levels steer a direct endpoint's thinking budget; a LiteLLM brain would ignore it silently.
   thinking: z.undefined({ errorMap: () => ({ message: "thinking is for direct (url) brains only" }) }),
+  priority: z.undefined({ errorMap: () => ({ message: "priority is for direct (url) brains only" }) }),
   images: z.undefined({ errorMap: () => ({ message: "images is for direct (url) brains only" }) }),
 });
 
@@ -41,10 +42,14 @@ const DirectBrainSchema = z
     // How much the model may think per request (off|low|medium|deep → see core/thinking.ts).
     // Default DEFAULT_THINKING; `bmux delegate --thinking` overrides it per task.
     thinking: z.enum(THINKING_LEVELS, { errorMap: () => ({ message: `thinking must be one of ${THINKING_LEVELS.join("|")}` }) }).optional(),
+    // Queue priority sent with every request (X-Vllm-Priority; lower runs first). Default
+    // DEFAULT_PRIORITY: delegated work waits behind interactive / product traffic (0).
+    priority: z.number({ invalid_type_error: "priority must be an integer" }).int("priority must be an integer").optional(),
   })
   .strict(); // a stray `port`/`providerKey` on a url brain is a mistake, not something to ignore
 
 export const DEFAULT_MAX_OUTPUT_TOKENS = 20000;
+export const DEFAULT_PRIORITY = 10;
 
 export type LiteLLMBrain = z.infer<typeof LiteLLMBrainSchema>;
 export type DirectBrain = z.infer<typeof DirectBrainSchema>;

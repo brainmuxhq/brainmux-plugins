@@ -11468,6 +11468,7 @@ var LiteLLMBrainSchema = external_exports.object({
   providerKey: external_exports.string().regex(/^[A-Z][A-Z0-9_]*$/, "providerKey must be an ENV_VAR-style name"),
   // Thinking levels steer a direct endpoint's thinking budget; a LiteLLM brain would ignore it silently.
   thinking: external_exports.undefined({ errorMap: () => ({ message: "thinking is for direct (url) brains only" }) }),
+  priority: external_exports.undefined({ errorMap: () => ({ message: "priority is for direct (url) brains only" }) }),
   images: external_exports.undefined({ errorMap: () => ({ message: "images is for direct (url) brains only" }) })
 });
 var DirectBrainSchema = external_exports.object({
@@ -11485,9 +11486,13 @@ var DirectBrainSchema = external_exports.object({
   images: external_exports.boolean().optional(),
   // How much the model may think per request (off|low|medium|deep → see core/thinking.ts).
   // Default DEFAULT_THINKING; `bmux delegate --thinking` overrides it per task.
-  thinking: external_exports.enum(THINKING_LEVELS, { errorMap: () => ({ message: `thinking must be one of ${THINKING_LEVELS.join("|")}` }) }).optional()
+  thinking: external_exports.enum(THINKING_LEVELS, { errorMap: () => ({ message: `thinking must be one of ${THINKING_LEVELS.join("|")}` }) }).optional(),
+  // Queue priority sent with every request (X-Vllm-Priority; lower runs first). Default
+  // DEFAULT_PRIORITY: delegated work waits behind interactive / product traffic (0).
+  priority: external_exports.number({ invalid_type_error: "priority must be an integer" }).int("priority must be an integer").optional()
 }).strict();
 var DEFAULT_MAX_OUTPUT_TOKENS = 2e4;
+var DEFAULT_PRIORITY = 10;
 function isDirect(b) {
   return "url" in b;
 }
@@ -11909,6 +11914,8 @@ function planLaunch(brain, env = process.env, thinking) {
       // thinking budget/effort + CLAUDE_CODE_MAX_OUTPUT_TOKENS
       ...ctx,
       // CLAUDE_CODE_MAX_CONTEXT_TOKENS (when contextWindow is set)
+      // vLLM reads the queue priority from this header (the Anthropic endpoint ignores a body field).
+      ANTHROPIC_CUSTOM_HEADERS: [env.ANTHROPIC_CUSTOM_HEADERS, `X-Vllm-Priority: ${b.priority ?? DEFAULT_PRIORITY}`].filter(Boolean).join("\n"),
       ...meta
     };
     for (const k of MODEL_SLOTS) set[k] = b.model;
