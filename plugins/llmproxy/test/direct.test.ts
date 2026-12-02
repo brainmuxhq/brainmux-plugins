@@ -166,6 +166,21 @@ test("planLaunch direct: custom maxOutputTokens; loose token file is refused", (
   assert.throws(() => planLaunch("ev", { BRAINMUX_HOME: home }), /chmod 600/);
 });
 
+test("planLaunch direct: requests carry a queue priority header (default 10, brain's priority, parent headers kept)", () => {
+  const { home } = directHome();
+  const plan = planLaunch("ev", { BRAINMUX_HOME: home });
+  assert.equal(plan.set.ANTHROPIC_CUSTOM_HEADERS, "X-Vllm-Priority: 10"); // background work queues behind product requests (0)
+
+  const front = directHome("http://h:8000", ", priority: 0");
+  assert.equal(planLaunch("ev", { BRAINMUX_HOME: front.home }).set.ANTHROPIC_CUSTOM_HEADERS, "X-Vllm-Priority: 0");
+
+  const kept = planLaunch("ev", { BRAINMUX_HOME: home, ANTHROPIC_CUSTOM_HEADERS: "X-Team: a" });
+  assert.equal(kept.set.ANTHROPIC_CUSTOM_HEADERS, "X-Team: a\nX-Vllm-Priority: 10");
+
+  const bad = directHome("http://h:8000", ", priority: 1.5");
+  assert.throws(() => planLaunch("ev", { BRAINMUX_HOME: bad.home }), /priority/);
+});
+
 // --- config -----------------------------------------------------------------
 
 test("config add-direct writes a direct brain (path only, never the token) and keeps the stack untouched", async () => {
