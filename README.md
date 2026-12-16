@@ -39,7 +39,7 @@ it in a thin control layer — same core, our packaging.
 ```
 .claude-plugin/marketplace.json   # marketplace "brainmux" → lists plugins
 plugins/<name>/                   # each plugin (Claude Code plugin + Node CLI)
-docs/specs · docs/plans           # design + implementation records
+docs/specs                        # design records (finished plans are archived outside the repo)
 ```
 
 Requirements: Docker + an OpenRouter API key (see the plugin README).
