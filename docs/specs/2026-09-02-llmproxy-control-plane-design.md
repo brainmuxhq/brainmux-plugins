@@ -42,14 +42,9 @@ A skill that teaches Claude Code to manage brains conversationally via the CLI, 
 - Single file `plugins/llmproxy/commands/brainmux.md` → `/brainmux <subcommand> [args]`. Its body runs `${CLAUDE_PLUGIN_ROOT}/bin/bmux $ARGUMENTS` and reports the result. One command mirrors the whole CLI surface (`/brainmux up`, `/brainmux health`, `/brainmux config list`, …) — no per-subcommand duplication.
 - Rationale: the CLI is already the surface; the command is a thin pass-through. Granular per-verb commands would duplicate the CLI's own dispatch (patchwork) for no gain.
 
-## 6. Cleanup — retire the prototype (supersedes the migration plan's Task 17)
+## 6. Cleanup — retire the prototype
 
-Now that the plugin carries the CLI + skills + commands, the `claude-proxy` prototype is fully superseded. Gated on Plan 2 verification green:
-
-- Delete `~/Development/Projects/claude-proxy/` (its Postgres data is root-owned → may need `sudo`; ask Ali to run it).
-- Remove the broken `~/.config/fish/functions/claude-{chat,deep,coder}.fish` (they point at deleted `bin/claude-*`).
-- Remove the stale `Bash(.../claude-proxy/bin/delegate:*)` allow rule in `~/.claude/settings.json`.
-- Update `CLAUDE.md` handoff: mark core + control-plane done; drop the "DOKUNMA ad / çalışan prototip" and "bilinen kalıntı" blocks (resolved); leave Plan 3 (OpenRouter picker) as next.
+Done (prototype `claude-proxy` deleted, fish functions and stale allow rule removed; 16 Ara 2026 doc cleanup).
 
 ## 7. Manifests
 
