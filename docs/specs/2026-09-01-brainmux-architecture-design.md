@@ -63,7 +63,6 @@ brainmux/
 │       │   ├─ cli.ts                  # arg parse → dispatch (thin)
 │       │   ├─ commands/  launch · delegate · stack · config · init · test
 │       │   └─ core/  manifest · generate · env · docker · paths
-│       ├─ templates/  compose + litellm-brain templates
 │       ├─ skills/  delegate/ · brainmux/
 │       ├─ commands/  brainmux slash commands
 │       ├─ test/  unit (manifest, generate golden) + smoke.sh
@@ -150,7 +149,6 @@ bmux chat | deep | coder [claude args…]     launch Claude Code on a brain (exe
 bmux delegate <brain> [--write|--yolo] [-C dir] [--json] "<task>"
 bmux config add-brain|remove-brain|set-model|add-key|list
 bmux test                          smoke test all brains via /v1/messages
-bmux ui [brain]                    print/open the LiteLLM UI URL for a brain
 ```
 
 - Brain launch runs in the **user's** cwd; lifecycle/config commands operate on
