@@ -1,7 +1,7 @@
 # OpenRouter Model Picker — Design (Plan 3)
 
 **Date:** 2026-09-02
-**Status:** Approved (design) — pending spec review → implementation plan
+**Status:** Shipped (on `main`); design record.
 **Depends on:** core migration + control-plane (Plan 1 + 2) done on `main`; `bmux` CLI + `brainmux` skill live.
 
 ## 1. Purpose

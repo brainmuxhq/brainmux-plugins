@@ -1,7 +1,7 @@
 # brainmux — Architecture Design
 
 **Date:** 2026-09-01
-**Status:** Approved (design), pending spec review → implementation plan
+**Status:** Shipped (on `main`); design record.
 **Product:** `brainmux` — the first plugin in the **brainmux** monorepo.
 
 ## 1. Purpose
