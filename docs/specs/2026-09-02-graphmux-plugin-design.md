@@ -1,8 +1,8 @@
 # graphmux — Codebase Memory Plugin — Design
 
 **Date:** 2026-09-02
-**Status:** Approved (direction + core validated) — pending spec review → implementation plan
-**Supersedes:** `2026-09-02-codebase-memory-cognee-design.md` (Cognee direction dropped — see §1).
+**Status:** Shipped (on `main`); design record.
+**Supersedes:** the dropped Cognee direction (see §1).
 **Depends on:** llmproxy on `main` (delegate, generate/paths patterns, esbuild bundle); brainmux monorepo + marketplace.
 
 ## 0. One-paragraph summary
@@ -38,7 +38,7 @@ Therefore the correct isolation unit here is the **pinned binary**, not a contai
 - The binary *is* the reproducible artifact — a container around it adds no reproducibility and breaks the simple stdio/per-project model (per-workdir bind-mounts + forcing HTTP transport).
 - We still get every property the principle wants: **pin** (exact version + SHA256), **mirror** (copy release assets to our own `brainmuxhq/brainmux-plugins` releases for upstream-death insurance), **controlled update** (bump the pinned version when *we* choose), **thin wrapper** (`gmux`), **no fork**.
 
-> **Decision needing sign-off:** container vs pinned-binary. Recommendation: **pinned-binary** (rationale above). If uniform-container is preferred for ops symmetry, note the cost: per-workdir mount management + HTTP-transport wiring + no reproducibility gain. Container remains possible; not recommended for this tool.
+**Decision needing sign-off:** container vs pinned-binary. Recommendation: **pinned-binary** (rationale above). If uniform-container is preferred for ops symmetry, note the cost: per-workdir mount management + HTTP-transport wiring + no reproducibility gain. Container remains possible; not recommended for this tool.
 
 Pin constants live in `plugins/graphmux/src/core/codegraph.ts` beside the download logic:
 ```ts
