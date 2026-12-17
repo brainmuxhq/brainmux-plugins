@@ -84,5 +84,4 @@ yama/paralel-katman yok). Bu dosya **brainmux'a özel** teknik kurallar + karar 
 - graphmux CLI dosya izlemez: index `gmux sync` ya da `gmux hook` ile tazelenir.
 
 ## Açık işler
-- ⏳ **GHCR paketini public yap** (org UI: brainmuxhq/packages → brainmux-litellm → settings → Change visibility → Public). Dış kullanıcıların `bmux up`'ta image çekmesi için ŞART; şu an private.
 - (opsiyonel) `?category=` doğrula + `bmux models --category`; direkt-provider (`deepseek`/`openai`) /models listeleri.
