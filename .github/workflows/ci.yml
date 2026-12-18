@@ -30,3 +30,17 @@ jobs:
       # Unit + golden + the bundle-level init test (no Docker; smoke is Docker-gated, run locally).
       - name: test
         run: npm test --workspace plugins/llmproxy
+
+  graphmux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci
+      # Fails if the committed esbuild bundle (dist/gmux.js) drifted from src/.
+      - name: dist-check
+        run: npm run dist-check --workspace plugins/graphmux
+      - name: test
+        run: npm test --workspace plugins/graphmux
