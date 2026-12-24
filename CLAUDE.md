@@ -85,3 +85,9 @@ yama/paralel-katman yok). Bu dosya **brainmux'a özel** teknik kurallar + karar 
 
 ## Açık işler
 - (opsiyonel) `?category=` doğrula + `bmux models --category`; direkt-provider (`deepseek`/`openai`) /models listeleri.
+
+## Duties, in order
+| # | Duty | When | Runs |
+|---|---|---|---|
+| 1 | Version check of the plugins | before a commit that changes a version | `npm run guard` |
+| 2 | Tests against the real `claude` | when the Claude Code version changes | `BMUX_CLAUDE_E2E=1` (see "Bilinmesi gerekenler") |
