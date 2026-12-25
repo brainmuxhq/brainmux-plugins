@@ -8,11 +8,11 @@
 
 Turn the working `bmux` CLI into a **cleanly installable Claude Code plugin** with its control surface: the skills and slash commands that teach Claude Code to drive brains, plus the distribution wiring so a marketplace install actually runs. Overriding constraint (Ali): **best-practice, maintainable, no patchwork** — one source of truth per concern, no parallel/duplicated layers, no build drift.
 
-Out of scope (→ Plan 3): the OpenRouter model-picker + `openrouter.yaml` SSOT (see [[openrouter-model-picker]]).
+Out of scope (→ Plan 3): the OpenRouter model-picker (`src/core/openrouter.ts`) (see [[openrouter-model-picker]]).
 
 ## 2. Distribution — make the plugin runnable when installed
 
-The skills/commands invoke `${CLAUDE_PLUGIN_ROOT}/bin/bmux`, which loads `dist/src/cli.js`. A marketplace install pulls the repo from GitHub without running a build, so the compiled output must be present.
+The skills/commands invoke `${CLAUDE_PLUGIN_ROOT}/bin/bmux`, which loads `dist/bmux.js`. A marketplace install pulls the repo from GitHub without running a build, so the compiled output must be present.
 
 - **Ship `dist/`:** remove `plugins/llmproxy/dist/` from `.gitignore`; build and commit it.
 - **Guard against drift (the anti-patchwork piece):** `src/` is the single source of truth; `dist/` is generated. Add:
@@ -56,13 +56,13 @@ Done (prototype `claude-proxy` deleted, fish functions and stale allow rule remo
 Skills and commands are Markdown — no unit tests. Verify structurally + by a real install:
 
 - `npm run dist-check` passes (committed `dist/` matches `src/`).
-- The existing 38 unit tests + live smoke stay green (unchanged by this plan).
+- The existing unit tests + live smoke stay green (unchanged by this plan).
 - **Fresh-clone check:** clone the repo to a temp dir, `node plugins/llmproxy/bin/bmux --help` works with **no build step** (proves shipped `dist/` is sufficient).
 - **Install check:** `/plugin marketplace add <local repo>` then `/plugin install llmproxy`; confirm the `delegate` + `brainmux` skills load and `/brainmux health` runs the CLI.
 - delegate skill: confirm it references `bmux delegate` and the old `~/.claude/skills/delegate` is gone (one copy).
 
 ## 9. Non-goals (YAGNI)
 
-- OpenRouter model-picker / `openrouter.yaml` SSOT → Plan 3.
+- OpenRouter model-picker (`src/core/openrouter.ts`) → Plan 3.
 - npm publish as a second distribution channel → deferred (marketplace-from-git is the one channel now).
 - Per-verb slash commands, custom spend UI, MCP control server → not built.

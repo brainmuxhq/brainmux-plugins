@@ -58,7 +58,7 @@ brainmux/
 │   └─ llmproxy/
 │       ├─ .claude-plugin/plugin.json # declares skills + commands
 │       ├─ package.json               # @brainmux/llmproxy
-│       ├─ bin/bmux                    # CLI entry (node dist/cli.js)
+│       ├─ bin/bmux                    # CLI entry (node dist/bmux.js)
 │       ├─ src/
 │       │   ├─ cli.ts                  # arg parse → dispatch (thin)
 │       │   ├─ commands/  launch · delegate · stack · config · init · test
